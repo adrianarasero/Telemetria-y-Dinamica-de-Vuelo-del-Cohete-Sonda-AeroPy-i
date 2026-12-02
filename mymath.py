@@ -19,6 +19,11 @@ def my_traspose(A:ndarray)-> ndarray:
     N = shape(A)[0] 
     M = shape(A)[1]   
     return array([[A[j, i]for j in range(N)] for i in range(M)])
+
+def my_derivative(f, x):
+    h = 1e-3
+    return((f(x+h)-f(x-h))/(2 * h))
+
 # ==========================================
 # 1. SISTEMAS LINEALES
 # ==========================================
