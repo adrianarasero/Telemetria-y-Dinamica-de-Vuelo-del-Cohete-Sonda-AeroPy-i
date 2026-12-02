@@ -173,6 +173,16 @@ def my_Newton_rapson(f, x0):
         n_iter += 1
     return x, dx
 
+def my_biseccion(f, x1, x2):
+    
+    n_iter = 0
+    while abs(x2 - x1) > 1e-8 or n_iter < 100:
+        xm = (x2 + x1) / 2
+        if f(xm) * f(x2) > 0:
+            x2 = xm
+        else:
+            x1 = xm
+    return xm
 
 # ==========================================
 # 5. DERIVACIÓN
