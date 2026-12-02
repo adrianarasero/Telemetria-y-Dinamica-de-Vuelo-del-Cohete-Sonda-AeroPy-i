@@ -1,4 +1,4 @@
-from gui_gpt import lanzar_dashboard
+from gui_corregido import lanzar_dashboard
 
 
 def main():
