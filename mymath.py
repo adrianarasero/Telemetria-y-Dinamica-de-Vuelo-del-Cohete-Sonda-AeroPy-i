@@ -1,7 +1,11 @@
-from numpy import *
-from numpy.linalg import norm
-from scipy.linalg import lu_factor, lu_solve
 import builtins
+from numpy.linalg import norm
+from numpy import *
+from scipy.linalg import lu_factor, lu_solve
+
+# ==========================================
+# 0. OPERACIONES BÁSICAS
+# ==========================================
 
 def my_dot(U:ndarray, V:ndarray) -> float:
     return builtins.sum(U[i] * V[i] for i in range(len(U)))
@@ -23,7 +27,6 @@ def my_traspose(A:ndarray)-> ndarray:
 def my_derivative(f, x):
     h = 1e-3
     return((f(x+h)-f(x-h))/(2 * h))
-
 # ==========================================
 # 1. SISTEMAS LINEALES
 # ==========================================
@@ -72,9 +75,7 @@ def solver_lu(A, b):
     LU, piv = lu_factor(A)
     return lu_solve((LU, piv), b)
 
-def my_jacobi(A: ndarray, b: ndarray,
-              tolerance: float = 1e-10,
-              max_iter: int = 10000) -> ndarray:
+def my_jacobi(A: ndarray, b: ndarray, tolerance: float = 1e-10, max_iter: int = 10000) -> ndarray:
     """Método iterativo de Jacobi"""
     A = asarray(A, dtype=float)
     b = asarray(b, dtype=float).ravel()
@@ -139,24 +140,38 @@ def numpy_regression(x, y, degree=1):
 # ==========================================
 # 3. INTERPOLACIÓN
 # ==========================================
-def Lagrange_polynomials(x, xp):
-    """Polinomios de Lagrange y derivadas """
-    N = len(x)-1
-    Lagrange = zeros((N+1, N+1, N+1)) 
-    for j in range(N+1):  
-        Lagrange[0, j, 0] = 1 
-        n = 1 
-        for i in range(N+1):  
-            if i != j:   
-                for k in range(N, -1, -1): 
-                    Lagrange[k, j, n] = (Lagrange[k, j, n-1] * (xp - x[i]) + k * Lagrange[k-1, j, n-1]) / (x[j] - x[i]) 
-                n = n + 1 
-    return Lagrange[:, :, n-1]
+def lagrange_basis(x, xp_val):
+  """Evalúa los polinomios base de Lagrange l_j(xp_val) para los nodos x."""
+  x = asarray(x, dtype=float)
+  xp_arr = asarray(xp_val, dtype=float)
+  es_escalar = xp_arr.ndim == 0
+  xp_1d = atleast_1d(xp_arr)
+
+  n_pts = len(x)
+  # Forma (n_pts, len(xp_1d)) -> fila j es l_j evaluado en xp_1d
+  L = ones((n_pts, len(xp_1d)), dtype=float)
+
+  for j in range(n_pts):
+    for i in range(n_pts):
+      if i != j:
+        denom = x[j] - x[i]
+        if isclose(denom, 0.0):
+          raise ValueError(
+              "Los nodos x deben ser distintos entre sí para Lagrange."
+          )
+        L[j] *= (xp_1d - x[i]) / denom
+
+  return L[:, 0] if es_escalar else L
+
 
 def my_interpolation_lagrange(x, y, xp_val):
-    """Interpolación mediante polinomios de Lagrange propios"""
-    L = Lagrange_polynomials(x, xp_val)
-    return my_dot(L[0, :], y)
+  """Interpolación por polinomios de Lagrange en un punto o array de puntos."""
+  y = asarray(y, dtype=float)
+  L = lagrange_basis(x, xp_val)
+  if L.ndim == 1:
+    return float(my_dot(L, y))
+  # Si xp_val es un array de puntos, L tiene forma (N, M) y y tiene forma (N,)
+  return L.T @ y
 
 def my_interpolation_vandermonde(x, y):
     """Interpolación exacta por matriz de Vandermonde"""
@@ -167,16 +182,15 @@ def my_interpolation_vandermonde(x, y):
 # ==========================================
 # 4. ECUACIÓN NO LINEAL
 # ==========================================
-def my_Newton_rapson(f, x0):
+def my_Newton(f, x0):
     n_iter = 0
     x = x0
     dx = 1
     while abs(dx) > 1e-10 and n_iter < 100:
         dx = -f(x) / my_derivative(f, x)
         x = x + dx 
-        print("x=", x, "dx=", dx)
         n_iter += 1
-    return x, dx
+    return x
 
 def my_biseccion(f, x1, x2):
     
@@ -187,7 +201,9 @@ def my_biseccion(f, x1, x2):
             x2 = xm
         else:
             x1 = xm
+        n_iter += 1
     return xm
+        
 
 # ==========================================
 # 5. DERIVACIÓN
