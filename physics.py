@@ -1,5 +1,5 @@
 from numpy import *
-from mymath import * # Mapea nuestro math.py modificado
+from mymath import * 
 
 
 # Datos de partida del AeroPy
@@ -17,7 +17,7 @@ h_atm = array([0, 2000, 4000, 6000, 8000, 10000, 12000, 14000])
 T_atm = array([288.15, 275.15, 262.15, 249.15, 236.15, 223.15, 216.65, 216.65])
 P_atm = array([101325, 79501, 61660, 47217, 35651, 26499, 19399, 14170])
 
-t_vuelo = linspace(0, 60, 1200)  # Muestreo a 20 Hz[cite: 3]
+t_vuelo = linspace(0, 60, 1200)
 v_vuelo = 800 * sin(pi * t_vuelo / 60) * exp(-0.02 * t_vuelo)
 
 # ========================================
@@ -41,7 +41,7 @@ def apartado_2():
     m_np, c_np = numpy_regression(voltaje_sensor, fuerza_real, degree=1)
     # w_propio devuelve [c, m] para orden ascendente
     c, m = w_propio[0], w_propio[1]
-    print(f"[Apartado 3] Ordenada en el origen y pendiente = {c:.2f}, {m: .2f}")
+    print(f"[Apartado 2] Ordenada en el origen y pendiente = {c:.2f}, {m: .2f}")
     return m, c
 
 # ========================================
