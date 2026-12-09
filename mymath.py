@@ -125,6 +125,14 @@ def my_vandermonde_reg(x, N, M):
 
 def my_regression(x, y, degree=1):
     """Regresión por mínimos cuadrados con Vandermonde propio"""
+
+    x = asarray(x, dtype=float)
+    y = asarray(y, dtype=float)
+    if x.ndim != 1 or y.ndim != 1 or x.shape != y.shape:
+        raise ValueError("x e y deben ser vectores de la misma longitud.")
+    if degree < 0 or len(x) < degree + 1:
+        raise ValueError("No hay suficientes datos para ese grado.")
+    
     M = len(x)
     N = degree + 1
     A = my_vandermonde_reg(x, N, M) 
