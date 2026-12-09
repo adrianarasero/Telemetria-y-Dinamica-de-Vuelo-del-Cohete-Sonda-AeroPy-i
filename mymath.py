@@ -70,7 +70,7 @@ def my_gauss(A_in, b_in):
         x[i] = (b[i] - my_dot(A[i, i+1:N], x[i+1:N])) / A[i, i]
     return x
 
-def solver_lu(A, b):
+def solver_lu(A: ndarray, b: ndarray) -> ndarray:
     """Resolución mediante factorización LU"""
     LU, piv = lu_factor(A)
     return lu_solve((LU, piv), b)
@@ -100,7 +100,7 @@ def my_jacobi(A: ndarray, b: ndarray, tolerance: float = 1e-10, max_iter: int = 
     return x_new
 
 
-def my_gauss_seidel(A, b):
+def my_gauss_seidel(A: ndarray, b: ndarray) -> ndarray:
     """Método iterativo de Gauss-Seidel"""
     N = len(b)
     x1, x2, b1 = zeros(N), zeros(N), zeros(N)
@@ -120,10 +120,10 @@ def my_gauss_seidel(A, b):
 # ==========================================
 # 2. REGRESIÓN
 # ==========================================
-def my_vandermonde_reg(x, N, M): 
+def my_vandermonde_reg(x: ndarray, N: int, M: int) -> ndarray: 
     return array([[x[j]**i for i in range(N)] for j in range(M)]) 
 
-def my_regression(x, y, degree=1):
+def my_regression(x: ndarray, y: ndarray, degree=1) -> ndarray:
     """Regresión por mínimos cuadrados con Vandermonde propio"""
 
     x = asarray(x, dtype=float)
@@ -141,7 +141,7 @@ def my_regression(x, y, degree=1):
     w = my_gauss(AtA, AtY).ravel()
     return w  # Coeficientes [c0, c1, ...]
 
-def numpy_regression(x, y, degree=1):
+def numpy_regression(x: ndarray, y: ndarray, degree=1) -> ndarray:
     """Regresión utilizando numpy.polyfit."""
     return polyfit(x, y, degree)
 
@@ -149,7 +149,7 @@ def numpy_regression(x, y, degree=1):
 # ==========================================
 # 3. INTERPOLACIÓN
 # ==========================================
-def lagrange_basis(x, xp_val):
+def lagrange_basis(x: ndarray, xp_val: ndarray) -> ndarray:
   """Evalúa los polinomios base de Lagrange l_j(xp_val) para los nodos x."""
   x = asarray(x, dtype=float)
   xp_arr = asarray(xp_val, dtype=float)
@@ -172,7 +172,7 @@ def lagrange_basis(x, xp_val):
   return L[:, 0] if es_escalar else L
 
 
-def my_interpolation_lagrange(x, y, xp_val):
+def my_interpolation_lagrange(x: ndarray, y: ndarray, xp_val: ndarray) -> ndarray:
   """Interpolación por polinomios de Lagrange en un punto o array de puntos."""
   y = asarray(y, dtype=float)
   L = lagrange_basis(x, xp_val)
@@ -190,7 +190,7 @@ def my_interpolation_vandermonde(x, y):
 # ==========================================
 # 4. ECUACIÓN NO LINEAL
 # ==========================================
-def my_Newton(f, x0):
+def my_Newton(f, x0: float) -> float:
     n_iter = 0
     x = x0
     dx = 1
@@ -205,7 +205,7 @@ def my_Newton(f, x0):
         raise RuntimeError("Newton no ha convergido tras 100 iteraciones.")
     return x
 
-def my_biseccion(f, x1, x2):
+def my_biseccion(f, x1: float, x2: float) -> float:
     n_iter = 0
     if f(x1) * f(x2) > 0:
         raise ValueError("f(x1) y f(x2) deben tener signos opuestos.")
@@ -252,7 +252,7 @@ def my_3ptos_adelantados(y: ndarray, dx: float) -> ndarray:
     result[-1] = (3*y[-1] - 4*y[-2] + y[-3]) / (2*dx)
     return result
 
-def my_3ptos_retrasados(y, dx):
+def my_3ptos_retrasados(y: ndarray, dx: float) -> ndarray:
     """Diferencias finitas retrasadas."""
     y = asarray(y, dtype=float)
 
@@ -264,7 +264,7 @@ def my_3ptos_retrasados(y, dx):
     dydx[0] = dydx[1]
     return dydx
 
-def numpy_derivation(y, x):
+def numpy_derivation(y: ndarray, x: ndarray) -> float:
     """Derivación con numpy.gradient."""
     return gradient(y, x)
 
@@ -272,11 +272,11 @@ def numpy_derivation(y, x):
 # ==========================================
 # 6. INTEGRACIÓN
 # ==========================================
-def my_trapecio(y, dx):
+def my_trapecio(y: ndarray, dx: float) -> float:
     """Regla del trapecio con arrays"""
     return dx / 2 * (y[0] + y[-1] + 2 * sum(y[1:-1]))
 
-def my_simpson(y, dx):
+def my_simpson(y: ndarray, dx: ndarray) -> float:
     """Regla de Simpson con arrays"""
     N = len(y) - 1
     if N % 2 != 0:
