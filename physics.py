@@ -1,5 +1,5 @@
 from numpy import *
-from my_math import * # Mapea nuestro math.py modificado
+from mymath import * # Mapea nuestro math.py modificado
 
 
 # Datos de partida del AeroPy
