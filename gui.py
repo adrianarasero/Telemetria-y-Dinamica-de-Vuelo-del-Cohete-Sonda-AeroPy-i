@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
-import physics 
+import physics
 
 
 def lanzar_dashboard():
@@ -21,9 +21,9 @@ def lanzar_dashboard():
     fig.canvas.manager.set_window_title("AeroPy-I | Dashboard de telemetría")
 
     # Eje principal y controles dentro de la misma figura
-    ax = fig.add_axes([0.29, 0.14, 0.67, 0.76])
+    ax = fig.add_axes([0.305, 0.14, 0.655, 0.70])
     ax_radio = fig.add_axes([0.035, 0.40, 0.21, 0.40])
-    ax_slider = fig.add_axes([0.34, 0.055, 0.52, 0.035])
+    ax_slider = fig.add_axes([0.34, 0.055, 0.51, 0.035])
 
     fig.suptitle("AeroPy-I | Análisis de telemetría y dinámica de vuelo",
                  fontsize=15, fontweight="bold")
@@ -41,8 +41,6 @@ def lanzar_dashboard():
 
     mach_max = float(np.max(mach_t))
 
-    mach_max = float(np.max(mach_t))
-
     slider = Slider(
         ax=ax_slider,
         label="Mach crítico",
@@ -54,7 +52,7 @@ def lanzar_dashboard():
 
     # Texto de resultado, dentro de la misma ventana
     resultado_texto = fig.text(
-        0.30, 0.91, "",
+        0.305, 0.895, "",
         fontsize=10,
         bbox=dict(boxstyle="round,pad=0.4", facecolor="white", alpha=0.85)
     )
@@ -96,60 +94,60 @@ def lanzar_dashboard():
             ax.set_ylabel("Temperatura [K]")
             ax.set_title("Apartado 3 | Perfil de temperatura")
             ax.legend()
-            texto = f"Temperatura media = {np.mean(T_t):.2f} K"
+            texto = f"Temperatura mínima = {np.min(T_t):.2f} K"
 
         elif apartado == opciones[3]:
           
-          mach_objetivo = slider.val
-          ax.plot(t_mach, mach_t, label="Mach calculado")
+            mach_objetivo = slider.val
+            ax.plot(t_mach, mach_t, label="Mach calculado")
 
-          idx_max = int(np.argmax(mach_t))
-          t_subida = t_mach[: idx_max + 1]
-          m_subida = mach_t[: idx_max + 1]
-          t_pico = float(t_subida[-1])
+            idx_max = int(np.argmax(mach_t))
+            t_subida = t_mach[: idx_max + 1]
+            m_subida = mach_t[: idx_max + 1]
+            t_pico = float(t_subida[-1])
 
-          ax.hlines(
-              mach_objetivo,
-              xmin=float(t_subida[0]),
-              xmax=t_pico,
-              linestyles="--",
-              label=f"Mach crítico = {mach_objetivo:.2f}",
-          )
-
-          f_obj = physics.hacer_f_objetivo(mach_objetivo)
-
-          if mach_objetivo <= 0.0:
-            tc = float(t_subida[0])
-          elif mach_objetivo <= float(np.max(m_subida)):
-            t0_subida = float(
-                t_subida[np.argmin(np.abs(m_subida - mach_objetivo))]
+            ax.hlines(
+                mach_objetivo,
+                xmin=float(t_subida[0]),
+                xmax=t_pico,
+                linestyles="--",
+                label=f"Mach crítico = {mach_objetivo:.2f}",
             )
-            tc = float(physics.my_Newton(f_obj, t0_subida))
-          else:
-            tc = np.nan
 
-          if np.isfinite(tc) and (t_subida[0] <= tc <= t_pico):
-            ax.vlines(
-                tc,
-                ymin=0.0,
-                ymax=mach_objetivo,
-                linestyles=":",
-                label=f"Primer cruce: {tc:.2f} s",
-            )
-            texto = (
-                f"Mach máximo = {np.max(mach_t):.3f}   |   "
-                f"Primer cruce = {tc:.3f} s"
-            )
-          else:
-            texto = (
+            f_obj = physics.hacer_f_objetivo(mach_objetivo)
+
+            if mach_objetivo <= 0.0:
+                tc = float(t_subida[0])
+            elif mach_objetivo <= float(np.max(m_subida)):
+                t0_subida = float(
+                    t_subida[np.argmin(np.abs(m_subida - mach_objetivo))]
+                )
+                tc = float(physics.my_Newton(f_obj, t0_subida))
+            else:
+                tc = np.nan
+
+            if np.isfinite(tc) and (t_subida[0] <= tc <= t_pico):
+                ax.vlines(
+                    tc,
+                    ymin=0.0,
+                    ymax=float(np.max(mach_t)),
+                    linestyles=":",
+                    label=f"Primer cruce: {tc:.2f} s",
+                )
+                texto = (
+                    f"Mach máximo = {np.max(mach_t):.3f}   |   "
+                    f"Primer cruce = {tc:.3f} s"
+                    )
+            else:
+                texto = (
                 f"Mach máximo = {np.max(mach_t):.3f}   |   "
                 f"No alcanza {mach_objetivo:.2f}"
             )
 
-          ax.set_xlabel("Tiempo [s]")
-          ax.set_ylabel("Número de Mach [-]")
-          ax.set_title("Apartado 4 | Búsqueda del régimen transónico")
-          ax.legend()
+            ax.set_xlabel("Tiempo [s]")
+            ax.set_ylabel("Número de Mach [-]")
+            ax.set_title("Apartado 4 | Búsqueda del régimen transónico")
+            ax.legend()
 
         elif apartado == opciones[4]:
             ax.plot(t_acc, aceleracion, label="Aceleración longitudinal")
@@ -167,7 +165,7 @@ def lanzar_dashboard():
         else:
             ax.plot(physics.t_vuelo, physics.v_vuelo,
                     label="Velocidad medida")
-            ax.fill_between(physics.t_vuelo, physics.v_vuelo, alpha=0.2)
+            ax.fill_between(physics.t_vuelo, physics.v_vuelo, alpha=0.5)
             ax.set_xlabel("Tiempo [s]")
             ax.set_ylabel("Velocidad [m/s]")
             ax.set_title("Apartado 6 | Integración de la velocidad")
