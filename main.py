@@ -1,7 +1,9 @@
-import gui
-import physics
+from gui import lanzar_dashboard
 
 
-gui.build_screen( physics.wave )
+def main():
+    lanzar_dashboard()
 
-gui.build_screen( physics.circle )
+
+if __name__ == "__main__":
+    main()
