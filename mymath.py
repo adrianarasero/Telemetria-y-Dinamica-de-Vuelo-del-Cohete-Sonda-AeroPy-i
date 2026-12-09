@@ -96,8 +96,9 @@ def my_jacobi(A: ndarray, b: ndarray, tolerance: float = 1e-10, max_iter: int = 
             if linalg.norm(x_new - x) <= tolerance:
                 return x_new
             x = x_new
-            raise RuntimeError("Jacobi no ha convergido en el máximo de iteraciones.")
+    raise RuntimeError("Jacobi no ha convergido en el máximo de iteraciones.")
     return x_new
+
 
 def my_gauss_seidel(A, b):
     """Método iterativo de Gauss-Seidel"""
@@ -148,7 +149,6 @@ def lagrange_basis(x, xp_val):
   xp_1d = atleast_1d(xp_arr)
 
   n_pts = len(x)
-  # Forma (n_pts, len(xp_1d)) -> fila j es l_j evaluado en xp_1d
   L = ones((n_pts, len(xp_1d)), dtype=float)
 
   for j in range(n_pts):
@@ -187,22 +187,30 @@ def my_Newton(f, x0):
     x = x0
     dx = 1
     while abs(dx) > 1e-10 and n_iter < 100:
-        dx = -f(x) / my_derivative(f, x)
-        x = x + dx 
+        derivada = my_derivative(f, x)
+        if abs(derivada) < 1e-12:
+            raise ValueError("La derivada es nula o demasiado pequeña.")
+        dx = -f(x) / derivada
+        x = x + dx
         n_iter += 1
+    if n_iter == 100 and abs(dx) > 1e-10:
+        raise RuntimeError("Newton no ha convergido tras 100 iteraciones.")
     return x
 
 def my_biseccion(f, x1, x2):
-    
     n_iter = 0
-    while abs(x2 - x1) > 1e-8 or n_iter < 100:
+    if f(x1) * f(x2) > 0:
+        raise ValueError("f(x1) y f(x2) deben tener signos opuestos.")
+    while abs(x2 - x1) > 1e-8 and n_iter < 100:
         xm = (x2 + x1) / 2
         if f(xm) * f(x2) > 0:
             x2 = xm
         else:
             x1 = xm
         n_iter += 1
-    return xm
+    if n_iter==100:
+        raise RuntimeError("Bisección no ha convergido tras 100 iteraciones.")
+    return (x1+x2)/2
         
 
 # ==========================================
