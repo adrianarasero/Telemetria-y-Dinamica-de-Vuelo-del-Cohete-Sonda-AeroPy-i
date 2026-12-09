@@ -23,7 +23,7 @@ def lanzar_dashboard():
     # Eje principal y controles dentro de la misma figura
     ax = fig.add_axes([0.305, 0.14, 0.655, 0.70])
     ax_radio = fig.add_axes([0.035, 0.40, 0.21, 0.40])
-    ax_slider = fig.add_axes([0.34, 0.055, 0.51, 0.035])
+    ax_slider = fig.add_axes([0.34, 0.040, 0.51, 0.035])
 
     fig.suptitle("AeroPy-I | Análisis de telemetría y dinámica de vuelo",
                  fontsize=15, fontweight="bold")
