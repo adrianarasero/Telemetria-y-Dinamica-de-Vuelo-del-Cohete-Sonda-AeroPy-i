@@ -94,7 +94,7 @@ def lanzar_dashboard():
             ax.set_ylabel("Temperatura [K]")
             ax.set_title("Apartado 3 | Perfil de temperatura")
             ax.legend()
-            texto = f"Temperatura mínima = {np.min(T_t):.2f} K"
+            texto = f"Temperatura media = {np.mean(T_t):.2f} K"
 
         elif apartado == opciones[3]:
           
