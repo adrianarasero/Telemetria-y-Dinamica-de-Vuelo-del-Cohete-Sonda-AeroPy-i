@@ -30,6 +30,7 @@ El programa incluye seis análisis principales:
 - `gui.py`: creación del dashboard interactivo mediante Matplotlib.
 - `main.py`: archivo principal para ejecutar el programa.
 - `Test_mymath.py`: pruebas de comprobación de los métodos numéricos.
+- `presentación`: enlace a la presentación de apoyo para la exposición oral
 
 ## Requisitos
 
