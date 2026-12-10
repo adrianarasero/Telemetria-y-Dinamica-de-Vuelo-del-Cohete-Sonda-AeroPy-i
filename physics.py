@@ -1,8 +1,10 @@
 from numpy import *
-from mymath import * # Mapea nuestro math.py modificado
+from mymath import * 
 
+# ========================================
+# DATOS DE PARTIDA DEL AEROPY
+# ========================================
 
-# Datos de partida del AeroPy
 voltaje_sensor = array([0.0, 1.25, 2.45, 3.80, 5.10])
 fuerza_real    = array([0.0, 15.2, 31.0, 48.5, 65.3])
 
@@ -17,17 +19,16 @@ h_atm = array([0, 2000, 4000, 6000, 8000, 10000, 12000, 14000])
 T_atm = array([288.15, 275.15, 262.15, 249.15, 236.15, 223.15, 216.65, 216.65])
 P_atm = array([101325, 79501, 61660, 47217, 35651, 26499, 19399, 14170])
 
-t_vuelo = linspace(0, 60, 1200)  # Muestreo a 20 Hz[cite: 3]
+t_vuelo = linspace(0, 60, 1200)
 v_vuelo = 800 * sin(pi * t_vuelo / 60) * exp(-0.02 * t_vuelo)
+
 
 # ========================================
 # APARTADO 1
 # ========================================
 
 def apartado_1():
-    # Comparamos Gauss propio y LU
     reacciones_gauss = my_gauss(matriz_estatica, vector_cargas)
-    reacciones_lu = solver_lu(matriz_estatica, vector_cargas)
     print(f"[Apartado 1] Reacciones (Gauss): R1={reacciones_gauss[0]:.2f}N, R2={reacciones_gauss[1]:.2f}N, R3={reacciones_gauss[2]:.2f}N")
     return reacciones_gauss
 
@@ -35,13 +36,10 @@ def apartado_1():
 # APARTADO 2
 # ========================================
 
-def apartado_2():
-    # Comparamos regresión propia y numpy
+def apartado_2(): 
     w_propio = my_regression(voltaje_sensor, fuerza_real, degree=1)
-    m_np, c_np = numpy_regression(voltaje_sensor, fuerza_real, degree=1)
-    # w_propio devuelve [c, m] para orden ascendente
     c, m = w_propio[0], w_propio[1]
-    print(f"[Apartado 3] Ordenada en el origen y pendiente = {c:.2f}, {m: .2f}")
+    print(f"[Apartado 2] Pendiente y ordenada en el origen = {c:.2f}, {m: .2f}")
     return m, c
 
 # ========================================
@@ -90,7 +88,6 @@ def apartado_4():
 def apartado_5():
     dt = t_vuelo[1] - t_vuelo[0]
     a_long_centrados = my_3ptos_centrados(v_vuelo, dt)
-    a_long_np = numpy_derivation(v_vuelo, t_vuelo)
     print(f"[Apartado 5] Aceleración longitudinal máxima: {max(a_long_centrados):.2f} m/s²")
     return t_vuelo, a_long_centrados
 
