@@ -101,6 +101,7 @@ def my_jacobi(A: ndarray, b: ndarray, tolerance: float = 1e-10, max_iter: int = 
     raise RuntimeError("Jacobi no ha convergido en el máximo de iteraciones.")
 
 
+
 def my_gauss_seidel(A: ndarray, b: ndarray) -> ndarray:
     """Método iterativo de Gauss-Seidel"""
     N = len(b)
@@ -253,17 +254,20 @@ def my_3ptos_adelantados(y: ndarray, dx: float) -> ndarray:
     result[-1] = (3*y[-1] - 4*y[-2] + y[-3]) / (2*dx)
     return result
 
+
 def my_3ptos_retrasados(y: ndarray, dx: float) -> ndarray:
-    """Diferencias finitas retrasadas."""
+    """Diferencias finitas de segundo orden hacia atrás (y hacia delante al principio)."""
     y = asarray(y, dtype=float)
 
     if y.ndim != 1 or len(y) < 3 or dx == 0:
         raise ValueError("Se necesitan al menos 3 datos y dx distinto de cero.")
-    
+
     dydx = empty_like(y)
-    dydx[1:] = (y[1:] - y[:-1]) / dx
-    dydx[0] = dydx[1]
+    dydx[2:] = (3*y[2:] - 4*y[1:-1] + y[:-2]) / (2*dx)
+    dydx[1] = (y[2] - y[0]) / (2*dx)
+    dydx[0] = (-3*y[0] + 4*y[1] - y[2]) / (2*dx) 
     return dydx
+
 
 def numpy_derivation(y: ndarray, x: ndarray) -> ndarray:
     """Derivación con numpy.gradient."""
