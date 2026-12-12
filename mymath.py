@@ -75,29 +75,30 @@ def solver_lu(A: ndarray, b: ndarray) -> ndarray:
     LU, piv = lu_factor(A)
     return lu_solve((LU, piv), b)
 
+
 def my_jacobi(A: ndarray, b: ndarray, tolerance: float = 1e-10, max_iter: int = 10000) -> ndarray:
     """Método iterativo de Jacobi"""
     A = asarray(A, dtype=float)
     b = asarray(b, dtype=float).ravel()
 
     if A.ndim != 2 or A.shape[0] != A.shape[1] or b.shape != (A.shape[0],):
-            raise ValueError("Dimensiones incompatibles.")
-    
-    N = len(b)
-    x, D, R = zeros_like(b), zeros_like(b), zeros_like((b, b))
-    x_new = 1 + x 
+        raise ValueError("Dimensiones incompatibles.")
 
+    N = len(b)
+    x = zeros_like(b)
     D = array([A[i, i] for i in range(N)])
     R = array([[A[i, j] if i != j else 0 for j in range(N)] for i in range(N)])
+
     if any(abs(D) < 1e-12):
         raise ValueError("Hay ceros en la diagonal; Jacobi no puede dividir entre cero.")
+
     for _ in range(max_iter):
-            x_new = (b - my_dot(R, x)) / D
-            if linalg.norm(x_new - x) <= tolerance:
-                return x_new
-            x = x_new
+        Rx = array([my_dot(R[i, :], x) for i in range(N)])  
+        x_new = (b - Rx) / D
+        if norm(x_new - x) <= tolerance:
+            return x_new
+        x = x_new
     raise RuntimeError("Jacobi no ha convergido en el máximo de iteraciones.")
-    return x_new
 
 
 def my_gauss_seidel(A: ndarray, b: ndarray) -> ndarray:
@@ -264,7 +265,7 @@ def my_3ptos_retrasados(y: ndarray, dx: float) -> ndarray:
     dydx[0] = dydx[1]
     return dydx
 
-def numpy_derivation(y: ndarray, x: ndarray) -> float:
+def numpy_derivation(y: ndarray, x: ndarray) -> ndarray:
     """Derivación con numpy.gradient."""
     return gradient(y, x)
 
@@ -276,7 +277,7 @@ def my_trapecio(y: ndarray, dx: float) -> float:
     """Regla del trapecio con arrays"""
     return dx / 2 * (y[0] + y[-1] + 2 * sum(y[1:-1]))
 
-def my_simpson(y: ndarray, dx: ndarray) -> float:
+def my_simpson(y: ndarray, dx: float) -> float:
     """Regla de Simpson con arrays"""
     N = len(y) - 1
     if N % 2 != 0:
