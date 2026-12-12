@@ -270,7 +270,6 @@ def my_3ptos_retrasados(y: ndarray, dx: float) -> ndarray:
 
 
 def numpy_derivation(y: ndarray, x: ndarray) -> ndarray:
-    """Derivación con numpy.gradient."""
     return gradient(y, x)
 
 
